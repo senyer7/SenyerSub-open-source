@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>SenyerSub — Органайзер подписок</title>
+    <meta name="description" content="Контролируйте свои подписки: Netflix, Spotify, Яндекс.Плюс и другие. Email-напоминания об оплате, статистика расходов, категории." />
+    <meta name="keywords" content="подписки, органайзер подписок, напоминания об оплате, учёт расходов, Netflix, Spotify, subscription manager" />
+    <meta name="author" content="Ступников Арсений Сергеевич" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://senyersub.ru/" />
+
+    <!-- Open Graph (Facebook, VK, Telegram) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://senyersub.ru/" />
+    <meta property="og:title" content="SenyerSub — Органайзер подписок" />
+    <meta property="og:description" content="Контролируйте свои подписки. Email-напоминания об оплате, статистика расходов за месяц, квартал и год." />
+    <meta property="og:image" content="https://senyersub.ru/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="SenyerSub" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SenyerSub — Органайзер подписок" />
+    <meta name="twitter:description" content="Контролируйте свои подписки. Email-напоминания, статистика расходов." />
+    <meta name="twitter:image" content="https://senyersub.ru/og-image.png" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#22c55e" />
+    <meta name="msapplication-TileColor" content="#22c55e" />
+
+    <!-- Apple -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="SenyerSub" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "SenyerSub",
+      "description": "Органайзер подписок с напоминаниями об оплате",
+      "url": "https://senyersub.ru",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Ступников Арсений Сергеевич"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Service Worker -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('✅ Service Worker зарегистрирован'))
+            .catch(err => console.log('❌ SW ошибка:', err));
+        });
+      }
+    </script>
+  </body>
+</html>

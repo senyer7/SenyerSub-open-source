@@ -1,0 +1,193 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--accent);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  animation: slideInUp 0.4s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent), var(--accent-hover));
+  transition: width 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateX(4px);
+}
+
+.card:hover::before {
+  width: 100%;
+  opacity: 0.05;
+}
+
+.card.soon {
+  border-left-color: #f59e0b;
+}
+
+.card.soon::before {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+}
+
+.card.urgent {
+  border-left-color: var(--error);
+  background: var(--error-light);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.15);
+}
+
+.card.urgent::before {
+  background: linear-gradient(180deg, var(--error), #dc2626);
+}
+
+.emoji {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.card:hover .emoji {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.delete {
+  padding: 8px 12px;
+  background: var(--error-light);
+  border: none;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  color: var(--error);
+  opacity: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform: scale(0.8);
+}
+
+.card:hover .delete {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.delete:hover {
+  background: var(--error);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.confirm {
+  text-align: center;
+  padding: 8px;
+}
+
+.confirm p {
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.confirmButtons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+  .card {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+
+  .emoji {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+  }
+
+  .name {
+    font-size: 0.95rem;
+  }
+
+  .price {
+    font-size: 1.1rem;
+  }
+
+  .delete {
+    padding: 6px 10px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 24px 28px;
+  }
+
+  .emoji {
+    font-size: 2.75rem;
+    width: 70px;
+    height: 70px;
+  }
+}

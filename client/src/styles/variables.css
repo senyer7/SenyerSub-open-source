@@ -1,0 +1,70 @@
+:root {
+  /* Шрифты */
+  --font-heading: 'Unbounded', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+
+  /* Размеры - адаптивные */
+  --max-width: 100%;
+  --content-width: 480px;
+  --border-radius: 16px;
+  --border-radius-sm: 8px;
+
+  /* Тени */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+  /* Переходы */
+  --transition: 0.2s ease;
+}
+
+/* Планшет */
+@media (min-width: 768px) {
+  :root {
+    --content-width: 600px;
+  }
+}
+
+/* Десктоп */
+@media (min-width: 1024px) {
+  :root {
+    --content-width: 720px;
+  }
+}
+
+/* Большой десктоп */
+@media (min-width: 1280px) {
+  :root {
+    --content-width: 800px;
+  }
+}
+
+/* Светлая тема (по умолчанию) */
+[data-theme="light"] {
+  --bg: #f8faf8;
+  --surface: #ffffff;
+  --surface-hover: #f0f5f0;
+  --accent: #22c55e;
+  --accent-hover: #16a34a;
+  --accent-light: #dcfce7;
+  --text: #1a1a1a;
+  --text-secondary: #6b7280;
+  --border: #e5e7eb;
+  --error: #ef4444;
+  --error-light: #fef2f2;
+}
+
+/* Тёмная тема */
+[data-theme="dark"] {
+  --bg: #0a0f0c;
+  --surface: #141f18;
+  --surface-hover: #1a2a20;
+  --accent: #4ade80;
+  --accent-hover: #22c55e;
+  --accent-light: #14532d;
+  --text: #f0fdf4;
+  --text-secondary: #9ca3af;
+  --border: #1f3528;
+  --error: #f87171;
+  --error-light: #450a0a;
+}
